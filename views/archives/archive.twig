@@ -1,0 +1,31 @@
+{# views/archives/archive.twig #}
+{% extends 'base.twig' %}
+
+{% block content %}
+	<section class="arbor-posts-section">
+		<div class="arbor-posts-section__inner">
+
+			<div class="arbor-posts-section__header">
+				<h1 class="arbor-posts-section__title">{{ title }}</h1>
+			</div>
+
+			<div class="arbor-grid">
+				{% for post in posts %}
+					<article class="arbor-card">
+						{% if post.thumbnail %}
+							<div class="arbor-card__image">
+								<img src="{{ post.thumbnail }}" alt="{{ post.title }}" loading="lazy"/>
+							</div>
+						{% endif %}
+						<div class="arbor-card__body">
+							<h2 class="arbor-card__title">{{ post.title }}</h2>
+							<p class="arbor-card__excerpt">{{ post.excerpt }}</p>
+							<a href="{{ post.link }}" class="arbor-card__link">Leer más →</a>
+						</div>
+					</article>
+				{% endfor %}
+			</div>
+
+		</div>
+	</section>
+{% endblock %}

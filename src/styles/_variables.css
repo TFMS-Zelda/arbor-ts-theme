@@ -1,0 +1,83 @@
+/*
+|--------------------------------------------------------------------------
+| Arbor Framework — Design Tokens
+|--------------------------------------------------------------------------
+|
+| Todas las variables de diseño del tema. Modifica estos valores
+| para personalizar la apariencia global del framework.
+|
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+:root {
+
+    /* ----------------------------------------------------------
+    | Colors
+    ---------------------------------------------------------- */
+    --color-bg:          #f8f7f4;
+    --color-surface:     #ffffff;
+    --color-surface-2:   #f0efe9;
+    --color-border:      #e8e6e0;
+    --color-border-dark: #c8c4bc;
+    --color-accent:      #1a1a1a;
+    --color-accent-2:    #4f6ef7;
+    --color-text:        #2a2a2a;
+    --color-muted:       #8a8780;
+    --color-white:       #ffffff;
+
+    /* ----------------------------------------------------------
+    | Typography
+    ---------------------------------------------------------- */
+    --font-display: 'Instrument Serif', serif;
+    --font-body:    'DM Sans', sans-serif;
+
+    --text-xs:   0.72rem;
+    --text-sm:   0.85rem;
+    --text-base: 0.95rem;
+    --text-lg:   1.1rem;
+    --text-xl:   1.4rem;
+    --text-2xl:  2rem;
+    --text-3xl:  3rem;
+
+    /* ----------------------------------------------------------
+    | Spacing
+    ---------------------------------------------------------- */
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  24px;
+    --space-6:  32px;
+    --space-7:  48px;
+    --space-8:  64px;
+    --space-9:  80px;
+    --space-10: 120px;
+
+    /* ----------------------------------------------------------
+    | Layout
+    ---------------------------------------------------------- */
+    --container-max: 1200px;
+    --header-height: 64px;
+
+    /* ----------------------------------------------------------
+    | Borders & Radius
+    ---------------------------------------------------------- */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* ----------------------------------------------------------
+    | Shadows
+    ---------------------------------------------------------- */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
+
+    /* ----------------------------------------------------------
+    | Transitions
+    ---------------------------------------------------------- */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.25s ease;
+    --transition-slow: 0.4s ease;
+}

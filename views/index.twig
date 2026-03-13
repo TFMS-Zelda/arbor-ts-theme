@@ -1,0 +1,302 @@
+{% extends 'base.twig' %}
+
+{% block content %}
+
+	{# ============================================================
+		   HERO — Twig (SSR)
+		============================================================ #}
+	<section class="arbor-hero">
+		<div class="arbor-hero__inner">
+
+			<div class="arbor-hero__left">
+				<p class="arbor-hero__eyebrow">Arbor Framework v1.6</p>
+
+				<h1 class="arbor-hero__title">
+					Build WordPress<br>
+					<em>differently.</em>
+				</h1>
+
+				<p class="arbor-hero__description">
+					El framework WordPress que siempre quisiste pero nunca existió.
+										                Arquitectura moderna, código limpio, y el poder nativo de WordPress
+										                sin sacrificar nada.
+				</p>
+
+				<div class="arbor-hero__stack">
+					<span class="arbor-tag arbor-tag--active">WordPress</span>
+					<span class="arbor-tag arbor-tag--active">Timber 2</span>
+					<span class="arbor-tag arbor-tag--active">Twig</span>
+					<span class="arbor-tag arbor-tag--active">Vue 3</span>
+					<span class="arbor-tag arbor-tag--active">TypeScript</span>
+					<span class="arbor-tag arbor-tag--active">Vite</span>
+				</div>
+
+				<div class="arbor-hero__actions">
+					<a href="{{ admin_url }}" class="arbor-btn arbor-btn--primary">Ir al Admin →</a>
+					<a href="https://github.com" class="arbor-btn arbor-btn--ghost">Ver en GitHub</a>
+				</div>
+			</div>
+
+			<div class="arbor-hero__right">
+				<div class="arbor-terminal">
+					<div class="arbor-terminal__header">
+						<span class="arbor-terminal__dot arbor-terminal__dot--red"></span>
+						<span class="arbor-terminal__dot arbor-terminal__dot--yellow"></span>
+						<span class="arbor-terminal__dot arbor-terminal__dot--green"></span>
+						<span class="arbor-terminal__title">~/ArborTS-theme</span>
+					</div>
+					<div class="arbor-terminal__body">
+						<div class="arbor-terminal__line">
+							<span class="arbor-terminal__prompt">$</span>
+							<span class="arbor-terminal__cmd">git clone arbor-theme</span>
+						</div>
+						<div class="arbor-terminal__line">
+							<span class="arbor-terminal__out">✓ Cloned successfully</span>
+						</div>
+						<div class="arbor-terminal__line">
+							<span class="arbor-terminal__prompt">$</span>
+							<span class="arbor-terminal__cmd">composer install</span>
+						</div>
+						<div class="arbor-terminal__line">
+							<span class="arbor-terminal__out">✓ Dependencies installed</span>
+						</div>
+						<div class="arbor-terminal__line">
+							<span class="arbor-terminal__prompt">$</span>
+							<span class="arbor-terminal__cmd">npm install && npm run dev</span>
+						</div>
+						<div class="arbor-terminal__line">
+							<span class="arbor-terminal__out">✓ Vite dev server ready</span>
+						</div>
+						<div class="arbor-terminal__line">
+							<span class="arbor-terminal__prompt">$</span>
+							<span class="arbor-terminal__cursor"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	{# ============================================================
+		   INTRO — Por qué Arbor existe
+		============================================================ #}
+	<section class="arbor-intro-section">
+		<div class="arbor-intro-section__inner">
+
+			<div class="arbor-intro-section__block">
+				<p class="arbor-section-label">El problema</p>
+				<h2 class="arbor-intro-section__title">
+					WordPress es poderoso.<br>
+					<em>Pero su código no lo era.</em>
+				</h2>
+				<p class="arbor-intro-section__text">
+					Durante años, desarrollar en WordPress significó lidiar con
+					<code>functions.php</code>
+					de miles de líneas, HTML mezclado con PHP,
+										                queries duplicadas por todo el proyecto y cero separación de responsabilidades.
+										                Arbor resuelve todo eso sin abandonar el ecosistema WordPress que ya conoces.
+				</p>
+			</div>
+
+			<div class="arbor-intro-section__comparison">
+				<div class="arbor-comparison">
+
+					<div class="arbor-comparison__col arbor-comparison__col--before">
+						<p class="arbor-comparison__label">Antes</p>
+						{% verbatim %}
+							<pre class="arbor-comparison__code">// functions.php — 800 líneas
+add_action('wp_enqueue_scripts', ...);
+add_action('after_setup_theme', ...);
+add_filter('the_content', ...);
+function mi_custom_query() {
+  global $wpdb;
+  $results = $wpdb->get_results(...);
+  // lógica, SQL, HTML... todo junto
+}</pre>
+						{% endverbatim %}
+					</div>
+
+					<div class="arbor-comparison__col arbor-comparison__col--after">
+						<p class="arbor-comparison__label">Con Arbor</p>
+						{% verbatim %}
+							<pre class="arbor-comparison__code">// functions.php — 1 línea
+require_once __DIR__ . '/bootstrap/app.php';
+
+// index.php — limpio
+$context['posts'] = $postService->getLatest(6);
+Timber::render('index.twig', $context);
+
+// index.twig — solo presentación
+
+  {{ post.title }}
+</pre>
+							{% for post in posts %}{% endfor %}
+						{% endverbatim %}
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	{# ============================================================
+		   FEATURES — Arquitectura del framework
+		============================================================ #}
+	<section class="arbor-features-section">
+		<div class="arbor-features-section__inner">
+
+			<p class="arbor-section-label">Arquitectura</p>
+
+			<div class="arbor-features-grid">
+
+				<div class="arbor-feature">
+					<p class="arbor-feature__number">01</p>
+					<p class="arbor-feature__title">Service Providers</p>
+					<p class="arbor-feature__desc">
+						El core del framework vive en
+						<code>arbor/Providers/</code>
+						y nunca
+												                    lo tocas. Tus propios providers van en
+						<code>app/Http/Providers/</code>.
+														                    Inspirado en Laravel, adaptado a WordPress.
+					</p>
+				</div>
+
+				<div class="arbor-feature">
+					<p class="arbor-feature__number">02</p>
+					<p class="arbor-feature__title">Services + Repositories</p>
+					<p class="arbor-feature__desc">
+						Los
+						<strong>Repositories</strong>
+						solo hablan con WordPress/Timber.
+												                    Los
+						<strong>Services</strong>
+						contienen toda la lógica de negocio.
+												                    Los templates solo renderizan. Cada capa tiene una sola responsabilidad.
+					</p>
+				</div>
+
+				<div class="arbor-feature">
+					<p class="arbor-feature__number">03</p>
+					<p class="arbor-feature__title">100% nativo WordPress</p>
+					<p class="arbor-feature__desc">
+						Arbor no reemplaza WordPress. La Template Hierarchy funciona exactamente
+												                    igual:
+						<code>single-{cpt}.php</code>,
+						<code>archive-{cpt}.php</code>,
+						<code>page.php</code>. WordPress hace el routing, tú escribes código limpio.
+					</p>
+				</div>
+
+				<div class="arbor-feature">
+					<p class="arbor-feature__number">04</p>
+					<p class="arbor-feature__title">Timber 2 + Twig</p>
+					<p class="arbor-feature__desc">
+						Templates que respiran. Sin PHP mezclado con HTML. Contexto global
+												                    disponible en todas las vistas. Funciones nativas de WordPress
+												                    pasadas limpiamente desde PHP al contexto Twig.
+					</p>
+				</div>
+
+				<div class="arbor-feature">
+					<p class="arbor-feature__number">05</p>
+					<p class="arbor-feature__title">Vue 3 + TypeScript</p>
+					<p class="arbor-feature__desc">
+						Twig renderiza el contenido inicial (SEO friendly). Vue 3 con TypeScript
+												                    toma el control para agregar interactividad: filtros, búsqueda, paginación
+												                    dinámica, componentes reactivos. Lo mejor de los dos mundos.
+					</p>
+				</div>
+
+				<div class="arbor-feature">
+					<p class="arbor-feature__number">06</p>
+					<p class="arbor-feature__title">Vite — Dev Experience</p>
+					<p class="arbor-feature__desc">
+						HMR instantáneo en desarrollo. Build optimizado con tree-shaking en
+												                    producción. TypeScript, CSS modules y alias de paths incluidos.
+												                    Configuración lista para usar desde el primer
+						<code>npm run dev</code>.
+					</p>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+	{# ============================================================
+		   STACK — Cómo trabajan juntas las capas
+		============================================================ #}
+	<section class="arbor-stack-section">
+		<div class="arbor-stack-section__inner">
+
+			<p class="arbor-section-label">Flujo de datos</p>
+
+			<div class="arbor-stack">
+				<div class="arbor-stack__item">
+					<span class="arbor-stack__layer">WordPress</span>
+					<span class="arbor-stack__arrow">→</span>
+					<span class="arbor-stack__desc">Routing nativo, CPTs, taxonomías, usuarios</span>
+				</div>
+				<div class="arbor-stack__item">
+					<span class="arbor-stack__layer">Repository</span>
+					<span class="arbor-stack__arrow">→</span>
+					<span class="arbor-stack__desc">Queries limpias con Timber. Solo obtiene datos.</span>
+				</div>
+				<div class="arbor-stack__item">
+					<span class="arbor-stack__layer">Service</span>
+					<span class="arbor-stack__arrow">→</span>
+					<span class="arbor-stack__desc">Lógica de negocio. Transforma, filtra, prepara.</span>
+				</div>
+				<div class="arbor-stack__item">
+					<span class="arbor-stack__layer">Template PHP</span>
+					<span class="arbor-stack__arrow">→</span>
+					<span class="arbor-stack__desc">Arma el contexto y delega a Twig.</span>
+				</div>
+				<div class="arbor-stack__item">
+					<span class="arbor-stack__layer">Twig</span>
+					<span class="arbor-stack__arrow">→</span>
+					<span class="arbor-stack__desc">Render SSR. Limpio. SEO friendly.</span>
+				</div>
+				<div class="arbor-stack__item arbor-stack__item--last">
+					<span class="arbor-stack__layer">Vue 3</span>
+					<span class="arbor-stack__arrow">✓</span>
+					<span class="arbor-stack__desc">Interactividad reactiva cuando la necesitas.</span>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	{# ============================================================
+		   POSTS — Vue (reactivo)
+		   Twig pasa el JSON. Vue renderiza las cards reactivas.
+		============================================================ #}
+	{% if posts is not empty %}
+
+		<section class="arbor-posts-section">
+			<div class="arbor-posts-section__inner">
+
+				<div class="arbor-posts-section__header">
+					<h2 class="arbor-posts-section__title">Últimas entradas</h2>
+					<p class="arbor-posts-section__sub">
+						Renderizadas con Vue 3 — datos pasados desde PHP via JSON
+					</p>
+				</div>
+
+				{# Vue monta aquí y renderiza las cards reactivas #}
+				<div id="app"></div>
+
+			</div>
+		</section>
+
+		{# JSON pasado desde PHP → leído por Vue en main.ts #}
+		<script id="arbor-posts" type="application/json">
+			{{ posts|json_encode|raw }}
+		</script>
+
+	{% endif %}
+
+{% endblock %}

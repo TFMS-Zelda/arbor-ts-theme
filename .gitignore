@@ -1,0 +1,32 @@
+# ============================================================
+# Arbor Framework — .gitignore
+# ============================================================
+
+# WordPress — configuración local sensible
+
+
+# PHP — dependencias
+vendor/
+
+# Node — dependencias y build
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+error_log
+debug.log
+
+# Uploads locales de WordPress (no subir media)
+uploads/

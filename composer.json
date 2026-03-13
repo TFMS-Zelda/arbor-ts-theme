@@ -1,0 +1,16 @@
+{
+    "require": {
+        "timber/timber": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Arbor\\": "arbor/",
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        }
+    }
+}

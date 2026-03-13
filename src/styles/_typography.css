@@ -1,0 +1,58 @@
+/*
+|--------------------------------------------------------------------------
+| Arbor Framework — Typography
+|--------------------------------------------------------------------------
+*/
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+h5 { font-size: var(--text-base); font-family: var(--font-body); font-weight: 500; }
+h6 { font-size: var(--text-sm);  font-family: var(--font-body); font-weight: 500; }
+
+p {
+    color: var(--color-text);
+    line-height: 1.8;
+    margin-bottom: var(--space-4);
+}
+
+p:last-child { margin-bottom: 0; }
+
+strong {
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+em {
+    font-style: italic;
+    color: var(--color-muted);
+}
+
+code {
+    font-size: 0.85em;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    color: var(--color-accent-2);
+    font-family: 'DM Mono', monospace;
+}
+
+/* Post content */
+.post-content p      { margin-bottom: var(--space-5); }
+.post-content h2     { margin: var(--space-7) 0 var(--space-4); }
+.post-content h3     { margin: var(--space-6) 0 var(--space-3); }
+.post-content ul,
+.post-content ol     { padding-left: var(--space-6); margin-bottom: var(--space-5); list-style: revert; }
+.post-content img    { border-radius: var(--radius-md); margin: var(--space-6) 0; }
+.post-content a      { color: var(--color-accent-2); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.post-content a:hover{ opacity: 0.7; }

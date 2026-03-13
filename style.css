@@ -1,0 +1,29 @@
+/*
+Theme Name: ArborTS-theme
+Author: Victor Tuiran
+Description: Timber + Vue 3 + TypeScript starter theme
+Version: 1.6
+*/
+
+/*
+|--------------------------------------------------------------------------
+| Arbor Framework — Theme Stylesheet
+|--------------------------------------------------------------------------
+|
+| ⚠️  No agregar estilos en este archivo.
+|
+| Los estilos del tema se gestionan desde src/styles/ y se
+| compilan automáticamente por Vite.
+|
+| Estructura de estilos:
+|
+|   src/styles/
+|       _variables.css    → Tokens: colores, fuentes, espaciado
+|       _reset.css        → Reset y normalize
+|       _typography.css   → Estilos de texto globales
+|       _layout.css       → Header, footer, main
+|       _welcome.css      → Pantalla de bienvenida del framework
+|
+| Punto de entrada: src/main.ts
+|
+*/

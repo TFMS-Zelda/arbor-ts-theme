@@ -1,0 +1,73 @@
+<!doctype html>
+<html {{ language_attributes }}>
+	<head>
+		<meta charset="utf-8"/>
+		<meta name="viewport" content="width=device-width,initial-scale=1"/>
+		<title>{{ post.title ?? site.name }}</title>
+
+		{# CSS crítico — evita FOUC mientras Vite carga #}
+		<style>
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+			body {
+				background-color: #f8f7f4;
+				font-family: sans-serif;
+				visibility: hidden;
+			}
+			.arbor-header {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				height: 64px;
+				background: rgba(248, 247, 244, 0.9);
+				border-bottom: 1px solid #e8e6e0;
+			}
+			.arbor-main {
+				padding-top: 64px;
+			}
+		</style>
+
+		{{ wp_head()|raw }}
+		{{ vite()|raw }}
+
+		<script>
+			document.addEventListener('DOMContentLoaded', () => {
+document.body.style.visibility = 'visible';
+});
+		</script>
+	</head>
+	<body class="{{ body_class }}">
+
+		<header class="arbor-header">
+			<a href="{{ site.link }}" class="arbor-header__logo">
+				Arbor<span>.</span>
+			</a>
+			<nav class="arbor-header__nav">
+				{% if site.nav_primary %}
+					{% for item in site.nav_primary %}
+						<a href="{{ item.link }}">{{ item.title }}</a>
+					{% endfor %}
+				{% endif %}
+			</nav>
+		</header>
+
+		<main class="arbor-main"> {% block content %}{% endblock %}
+			</main>
+
+			<footer class="arbor-footer">
+				<span>&copy;
+					{{ "now"|date("Y") }}
+					{{ site.name }}</span>
+				<span>Powered by Arbor Framework</span>
+			</footer>
+
+			{{ wp_footer()|raw }}
+
+		</body>
+	</html>

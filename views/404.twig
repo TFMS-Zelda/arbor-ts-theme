@@ -1,0 +1,17 @@
+{# views/404.twig #}
+{% extends 'base.twig' %}
+
+{% block content %}
+	<section class="arbor-404">
+		<div class="arbor-container">
+			<p class="arbor-404__code">404</p>
+			<h1 class="arbor-404__title">Página no encontrada</h1>
+			<p class="arbor-404__desc">
+				La página que buscas no existe o fue movida.
+			</p>
+			<a href="{{ site.link }}" class="arbor-btn arbor-btn--primary">
+				Volver al inicio →
+			</a>
+		</div>
+	</section>
+{% endblock %}

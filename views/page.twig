@@ -1,0 +1,45 @@
+{% extends "base.twig" %}
+
+{% block content %}
+
+    <article class="arbor-single">
+
+        {# Header del post #}
+        <header class="arbor-single__header">
+            <div class="arbor-container">
+
+                <div class="arbor-single__meta">
+                    <a href="{{ site.link }}" class="arbor-single__back">← Volver</a>
+                    <span class="arbor-single__date">{{ post.date }}</span>
+                </div>
+
+                <h1 class="arbor-single__title">{{ post.title }}</h1>
+
+                <div class="arbor-single__author">
+                    <span>Por {{ post.author.name }}</span>
+                </div>
+
+            </div>
+        </header>
+
+        {# Imagen destacada #}
+        {% if post.thumbnail %}
+            <div class="arbor-single__cover">
+                <div class="arbor-container">
+                    <img src="{{ post.thumbnail.src }}" alt="{{ post.title }}" />
+                </div>
+            </div>
+        {% endif %}
+
+        {# Contenido #}
+        <div class="arbor-single__body">
+            <div class="arbor-container">
+                <div class="post-content">
+                    {{ post.content }}
+                </div>
+            </div>
+        </div>
+
+    </article>
+
+{% endblock %}
